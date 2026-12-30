@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'cn.solenya.zhishi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.solenya.zhishi'
+        minSdk 26
+        targetSdk 35
+        versionCode 7
+        versionName '2.1.3'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    androidResources {
+        noCompress 'wav', 'png'
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+    }
+}
+

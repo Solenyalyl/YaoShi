@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>药时</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div id="app">
+<header><h1>药时</h1><button data-action="history" id="history">记录</button><button data-action="settings" id="settings" aria-label="响铃设置"></button></header>
+<main id="main"></main>
+<footer><button class="primary" data-action="add" id="add">添加提醒</button></footer>
+</div>
+<div id="back" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="ui.js"></script>
+</body>
+</html>
