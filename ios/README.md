@@ -1,6 +1,8 @@
 # 药时 · iPhone 版
 
-用药时安排每天、指定星期或指定日期的提醒，核对每一次服药时间，手动标记剩余药片。适用于 iOS 16 及以上的 iPhone。界面使用 SwiftUI，应用无需联网或注册。
+药时支持每天、指定星期或指定日期提醒。可以核对服药时间，手动划掉药板上的药片。适用于 iOS 16 及以上的 iPhone。界面使用 SwiftUI，应用无需联网或注册。
+
+![iPhone 模拟器中的首次使用、今天、添加提醒与剩余药量](../docs/images/ios-overview.png)
 
 ## 在 iPhone 上测试
 
@@ -38,4 +40,6 @@ Mac 上安装 iPhone 模拟器运行时后，可以在 Xcode 中按 ⌘U 运行�
 
 模拟器调试配置下，`-uiTest` 使用空白的临时数据，`-demo` 载入示例数据。两者均不写入日常记录，也不向系统注册真实闹钟。模拟器界面测试不能验证真机锁屏、外放音量或实际服药情况。
 
-[查看 GitHub Actions 构建记录](https://github.com/Solenyalyl/YaoShi/actions/workflows/ios.yml)
+[1.0.0 构建与测试结果](https://github.com/Solenyalyl/YaoShi/actions/runs/52897465061)包含未签名的 iPhone 构建、10,528 次逻辑检查和 3 项模拟器交互测试。真机锁屏响铃仍需实测。
+
+[查看后续 GitHub Actions 构建记录](https://github.com/Solenyalyl/YaoShi/actions/workflows/ios.yml)

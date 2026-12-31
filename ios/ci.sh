@@ -55,7 +55,8 @@ for screen in home stock editor empty; do
         empty) args=(-uiTest) ;;
     esac
     xcrun simctl launch --terminate-running-process "$DEVICE" cn.solenya.yaoshi "${args[@]}"
-    sleep 3
+    # A cold SwiftUI scene or the editor sheet can take longer than app launch on a hosted Mac.
+    sleep 12
     xcrun simctl io "$DEVICE" screenshot "$PRODUCTS/$screen.png"
 done
 xcrun simctl terminate "$DEVICE" cn.solenya.yaoshi || true

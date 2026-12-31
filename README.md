@@ -22,6 +22,10 @@
 
 iPhone 版使用原生 SwiftUI。iOS 26 及以上可使用系统闹钟，也可以选择本地通知。真机安装需要签名，详见 [iOS 测试指南](ios/README.md)。
 
+<p align="center">
+  <img src="docs/images/ios-overview.png" width="980" alt="iPhone 模拟器截图，从左至右为初次使用、今天、添加提醒和手动药板">
+</p>
+
 ### Android
 
 <p align="center">
