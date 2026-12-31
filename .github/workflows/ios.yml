@@ -22,7 +22,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-${{ github.ref }}-${{ inputs.runner || 'macos-26-intel' }}
+  group: ios-build-${{ github.ref }}-${{ inputs.runner || 'macos-26-intel' }}
   cancel-in-progress: true
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
           "$RUNNER_TEMP/checks"
   ios:
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
-    timeout-minutes: 22
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: ios
@@ -57,9 +57,19 @@ jobs:
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version
           xcrun simctl list runtimes
-      - name: Build unsigned iPhone app and run iOS simulator tests
-        run: bash ci.sh
-      - name: Save unsigned build and simulator screenshots
+      - name: Compile for iPhone without signing
+        run: bash ci.sh device
+      - name: Save device build before starting simulator
+        uses: actions/upload-artifact@v6
+        with:
+          name: YaoShi-iPhone-unsigned
+          path: ${{ runner.temp }}/YaoShiBuild/export/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Boot simulator, build and capture screens
+        timeout-minutes: 16
+        run: bash ci.sh simulator
+      - name: Save app and simulator screenshots
         if: always()
         uses: actions/upload-artifact@v6
         with:
@@ -67,3 +77,6 @@ jobs:
           path: ${{ runner.temp }}/YaoShiBuild/export/
           if-no-files-found: warn
           retention-days: 14
+      - name: Run iPhone interaction tests
+        timeout-minutes: 12
+        run: bash ci.sh test

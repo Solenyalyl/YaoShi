@@ -2,9 +2,15 @@
 # Run from ios/ on a Mac with Xcode 26 or later and an installed iPhone runtime.
 set -euo pipefail
 OUT="${RUNNER_TEMP:-$(mktemp -d)}/YaoShiBuild"
+stage="${1:-all}"
+case "$stage" in
+    all|device|simulator|test) ;;
+    *) echo 'Expected all, device, simulator or test' >&2; exit 2 ;;
+esac
 PRODUCTS="$OUT/export"
 mkdir -p "$PRODUCTS" "$OUT/unsigned/Payload"
 BASE=(-project YaoShi.xcodeproj -scheme YaoShi -derivedDataPath "$OUT/Derived")
+if [[ "$stage" == all || "$stage" == device ]]; then
 plutil -lint YaoShi/Info.plist
 xcodebuild -list -project YaoShi.xcodeproj
 echo "::group::Build for physical devices without signing"
@@ -17,7 +23,10 @@ test -f "$APP/Assets.car"
 test ! -f "$APP/embedded.mobileprovision"
 ditto "$APP" "$OUT/unsigned/Payload/YaoShi.app"
 ditto -c -k --keepParent --norsrc "$OUT/unsigned/Payload" "$PRODUCTS/YaoShi-iOS-unsigned.ipa"
+(cd "$PRODUCTS" && shasum -a 256 YaoShi-iOS-unsigned.ipa > SHA256SUMS.txt)
 echo "::endgroup::"
+fi
+if [[ "$stage" == all || "$stage" == simulator ]]; then
 DEVICE=$(xcrun simctl list devices available --json | python3 -c '
 import json,sys
 items=[]
@@ -30,12 +39,14 @@ for runtime,ds in json.load(sys.stdin)["devices"].items():
 if not items:sys.exit("No available iPhone simulator in this Xcode installation")
 print(max(items)[-1])')
 echo "Using simulator $DEVICE"
-xcrun simctl bootstatus "$DEVICE" -b
+echo "$DEVICE" > "$OUT/device-id"
+xcrun simctl boot "$DEVICE" || xcrun simctl list devices | grep -F "$DEVICE" | grep -F '(Booted)'
 xcodebuild "${BASE[@]}" -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" \
     -parallel-testing-enabled NO build-for-testing -quiet
 SIM="$OUT/Derived/Build/Products/Debug-iphonesimulator/YaoShi.app"
-xcrun simctl install "$DEVICE" "$SIM"
 ditto -c -k --keepParent --norsrc "$SIM" "$PRODUCTS/YaoShi-Simulator.zip"
+xcrun simctl bootstatus "$DEVICE"
+xcrun simctl install "$DEVICE" "$SIM"
 for screen in home stock editor empty; do
     args=(-demo)
     case "$screen" in
@@ -48,6 +59,10 @@ for screen in home stock editor empty; do
     xcrun simctl io "$DEVICE" screenshot "$PRODUCTS/$screen.png"
 done
 xcrun simctl terminate "$DEVICE" cn.solenya.yaoshi || true
+(cd "$PRODUCTS" && shasum -a 256 *.ipa *.zip *.png > SHA256SUMS.txt)
+fi
+if [[ "$stage" == all || "$stage" == test ]]; then
+DEVICE=$(cat "$OUT/device-id")
 xcodebuild "${BASE[@]}" -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE" \
     -parallel-testing-enabled NO -resultBundlePath "$OUT/Tests.xcresult" test-without-building
-(cd "$PRODUCTS" && shasum -a 256 *.ipa *.zip *.png > SHA256SUMS.txt)
+fi
