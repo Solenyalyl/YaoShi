@@ -2,22 +2,33 @@
   <img src="docs/images/icon.png" width="96" alt="药时的蓝色胶囊图标">
 </p>
 <h1 align="center">药时 · YaoShi</h1>
-<p align="center">Android 离线服药提醒和手动药板</p>
+<p align="center">Android 与 iPhone 离线服药提醒和手动药板</p>
 <p align="center">
-  <a href="https://github.com/Solenyalyl/YaoShi/releases/download/v2.1.3/YaoShi-v2.1.3.apk"><strong>下载 APK · v2.1.3</strong></a>
+  <a href="https://github.com/Solenyalyl/YaoShi/releases/download/v2.1.3/YaoShi-v2.1.3.apk"><strong>下载 Android APK · v2.1.3</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/Solenyalyl/YaoShi/releases/tag/v2.1.3">版本说明与校验值</a>
+  <a href="ios/README.md"><strong>iPhone 版 · Xcode 工程与测试指南</strong></a>
 </p>
 
 给每种药设置一个或多个提醒时间，按天或按星期重复。服药后可以记录时间，也可以在药板上划掉对应的药片。**只有手动划掉或恢复药片，药板上的划痕才会改变。** 关铃、推迟、确认已服或撤销记录都不会自动扣减药量。
 
-支持 Android 8.0 及以上版本。无需注册，无联网权限。计划与记录保存在手机上。预览使用虚构的药品和时间，初次安装没有预设用药计划。
+两个版本都无需注册，计划、药板与记录保存在各自设备上。预览使用虚构的药品和时间，初次安装没有预设用药计划。
+
+| 平台 | 系统要求 | 下载与测试 |
+| --- | --- | --- |
+| Android | Android 8.0 或更高版本 | [安装包、源码及校验值](https://github.com/Solenyalyl/YaoShi/releases/tag/v2.1.3) |
+| iPhone | iOS 16 或更高版本 | [Xcode 工程](ios/) · [构建记录](https://github.com/Solenyalyl/YaoShi/actions/workflows/ios.yml) |
+
+### iPhone
+
+iPhone 版使用原生 SwiftUI。iOS 26 及以上可使用系统闹钟，也可以选择本地通知。真机安装需要签名，详见 [iOS 测试指南](ios/README.md)。
+
+### Android
 
 <p align="center">
   <img src="docs/images/overview.png" width="680" alt="左侧为可逐颗划掉的药板，右侧为当天的服药提醒列表">
 </p>
 
-## v2.1.3 更新
+## Android v2.1.3 更新
 
 修复部分手机上点「添加提醒」、设置、记录或「添加药板」后弹窗落在屏幕外的问题。现在刚打开应用就能填写药名。小屏幕上也能滚动到保存按钮。
 
@@ -45,7 +56,7 @@
 5. 点「记录」可查看最近 200 项已到时间的提醒，误记可以撤销。「未确认」只代表没有记录，无法判断是否实际服用。记录时间是点击确认的时间。撤销不会重新响铃。
 6. 在「全部计划」点药名可编辑或删除，开关用于暂停或恢复。修改、暂停、删除计划会取消该计划等待中的稍后提醒，已有记录保留。
 
-## 设备说明
+## Android 设备说明
 
 - 首次安装后请确认锁屏试响。右上角齿轮提供权限和音量检查。手机的勿扰模式、省电和后台管理可能影响闹钟。若被系统强行停止，请重新打开应用。
 - 响铃使用手机系统闹钟音量和铃声，无法读取铃声时使用内置提示音，同时振动。响铃最长 3 分钟。锁屏时不显示药名和备注。是否能全屏弹出取决于手机设置。
@@ -53,7 +64,7 @@
 - 从「药时」2.1.2 或「服药提醒」2.0.0 至 2.1.1 升级时直接安装新版本，无需卸载。应用沿用原有本地数据存储。从 2.0.0 或 2.0.1 升级时，旧药品的药板初始为未设置，不会根据历史服药记录推算数量。应用没有网络同步，计划、药板和记录存入本机设备加密存储。清除应用数据或卸载将清除本地数据。
 - 未在真机或安卓模拟器上运行。电脑端测试覆盖日期与排程逻辑、界面交互、编译、签名和对齐。锁屏唤醒、后台运行、重启恢复和升级安装仍需在设备上验证。
 
-## 开发与构建
+## Android 开发与构建
 
 Windows 下安装 JDK 17、Android SDK Platform 35 及 Build Tools 35.0.1 后，可用 PowerShell 从项目目录执行下列命令。SDK 路径按需替换。
 
