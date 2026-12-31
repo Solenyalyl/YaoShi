@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "yaoshi",
+  "version": "1.0.0",
+  "description": "药时 · 鸿蒙版",
+  "dependencies": {},
+  "devDependencies": {}
+}

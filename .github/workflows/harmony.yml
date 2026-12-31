@@ -1,0 +1,61 @@
+name: HarmonyOS
+on:
+  push:
+    branches: [harmony, main]
+    tags: ['harmony-v*']
+    paths:
+      - 'harmony/**'
+      - '.github/workflows/harmony.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harmony-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check reminder and pill-board behavior
+        run: node --test harmony/test/*.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/yaoshi-tools
+          key: harmony-linux-5.1.0.840-1dcefa47
+      - name: Build and inspect unsigned HAP
+        run: bash harmony/ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YaoShi-HarmonyOS-unsigned
+          path: harmony/build/dist/*
+          if-no-files-found: error
+  preview:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/harmony-v') && github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: YaoShi-HarmonyOS-unsigned
+          path: dist
+      - name: Publish tagged developer preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease \
+            --title "药时 · 鸿蒙原生开发预览版（未签名）" --notes-file harmony/RELEASE.md
