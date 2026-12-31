@@ -3,7 +3,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { Book, Plan, Slot, Dose, Ticket, WEEK, at, clock, collect, copyBook, dayKey, label, left, mark,
   minuteText, nextTime, record, slots, today, validate, clearLater } from '../model/Book';
 import { readBook, saveBook } from '../model/Store';
-import { calendar, problem, synchronize, trial } from '../service/Reminders';
+import { calendar, cancelTrial, problem, synchronize, trial } from '../service/Reminders';
 
 const INK = '#142842';
 const SUB = '#516883';
@@ -171,7 +171,7 @@ struct Index {
   private pickTime(index: number): void {
     const times = this.draft.times.slice();
     const base = index < times.length ? times[index] : (times[times.length - 1] + 240) % 1440;
-    TimePickerDialog.show({
+    this.getUIContext().showTimePickerDialog({
       selected: new Date(at(dayKey(Date.now()), base)),
       useMilitaryTime: true,
       onAccept: (v: TimePickerResult) => {
@@ -187,7 +187,7 @@ struct Index {
   }
 
   private pickDate(): void {
-    DatePickerDialog.show({
+    this.getUIContext().showDatePickerDialog({
       start: new Date(Date.now()), end: new Date(2100, 11, 31),
       selected: new Date(at(this.draft.date, 720)),
       onAccept: (v: DatePickerResult) => {
@@ -263,7 +263,7 @@ struct Index {
   }
 
   private askRemove(): void {
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: '删除「' + this.draft.name + '」？',
       message: '这项计划和对应药板将被移除，已有服药记录会保留。手动添加到系统日历的日程需另行删除。',
       primaryButton: { value: '返回', action: () => {} },
@@ -304,7 +304,7 @@ struct Index {
   }
 
   private askReset(remove: boolean): void {
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: remove ? '移除药板？' : '换新药板？',
       message: '原来的划痕会清空，已设置的提醒和服药记录不受影响。',
       primaryButton: { value: '返回', action: () => {} },
@@ -329,16 +329,23 @@ struct Index {
   }
 
   private async testSound(): Promise<void> {
-    if (this.busy || this.testUntil > Date.now()) return;
+    if (this.busy) return;
     this.busy = true;
     this.message = '';
+    const stopping = this.testUntil > Date.now();
     try {
+      if (stopping) {
+        await cancelTrial();
+        this.testUntil = 0;
+        this.message = '试响已取消';
+        return;
+      }
       const id = await trial(this.contextOfApp());
       if (id < 0) throw new Error('Not scheduled');
       this.testUntil = Date.now() + 10000;
       this.message = '已提交 10 秒试响，请立即锁屏。试响不会创建服药记录。';
     } catch (e) {
-      this.message = '试响未设置。' + problem((e as BusinessError).code);
+      this.message = stopping ? '未能取消试响，请留意系统提示。' : '试响未设置。' + problem((e as BusinessError).code);
     } finally {
       this.busy = false;
     }
@@ -481,7 +488,7 @@ struct Index {
       Image($r('app.media.capsule')).width(102).height(102).objectFit(ImageFit.Contain)
       Text(title).heading().textAlign(TextAlign.Center)
       Text(note).hint().textAlign(TextAlign.Center)
-      if (checkSound) { this.link(this.testUntil > this.now ? '已提交试响' : '10 秒试响', () => { this.testSound(); }) }
+      if (checkSound) { this.link(this.testUntil > this.now ? '取消试响' : '10 秒试响', () => { this.testSound(); }) }
     }.card()
   }
 
@@ -774,7 +781,7 @@ struct Index {
     Column({ space: 12 }) {
       Text('锁屏试响').heading()
       Text('请允许通知，检查系统音量、勿扰模式和锁屏通知。点试响后立即锁屏，确认是否听见铃声。').hint()
-      this.button(this.testUntil > this.now ? '已提交试响' : '10 秒试响', () => { this.testSound(); }, true)
+      this.button(this.testUntil > this.now ? '取消试响' : '10 秒试响', () => { this.testSound(); }, true)
       if (this.message) { Text(this.message).fontSize(15).fontColor(INK) }
       this.button('重新检查系统提醒', () => { this.retry(); })
       Text('若系统未开放代理提醒，请保留系统闹钟。仅看到服药记录不能说明已响铃。').hint()
@@ -782,7 +789,7 @@ struct Index {
     Column({ space: 12 }) {
       Text('备用方案 · 系统日历').heading()
       Text('点一个时刻，核对日历中的重复规则和提醒后再保存。只填通用标题，不写入药名和用量。日历可能随你的账号同步。').hint()
-      Text('每天的计划默认每天重复。指定星期或单日计划只填下一次，需要时请自行选择重复。日历日程需在日历中单独修改或删除，注意避免重复提醒。').hint()
+      Text('将按计划预填重复规则，请在保存前核对。日历日程需在日历中单独修改或删除，注意避免重复提醒。').hint()
       if (!this.plans().length) {
         Text('添加提醒计划后，这里会列出可以写入日历的时间。').hint()
       }
