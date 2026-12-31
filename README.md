@@ -6,6 +6,8 @@
 <p align="center">
   <a href="https://github.com/Solenyalyl/YaoShi/releases/download/v2.1.3/YaoShi-v2.1.3.apk"><strong>下载 Android APK · v2.1.3</strong></a>
   &nbsp; · &nbsp;
+  <a href="docs/zhuoyitong.md">鸿蒙手机 · 卓易通试装与锁屏测试</a>
+  &nbsp; · &nbsp;
   <a href="ios/README.md"><strong>iPhone 版 · Xcode 工程与测试指南</strong></a>
 </p>
 
@@ -16,6 +18,7 @@
 | 平台 | 系统要求 | 下载与测试 |
 | --- | --- | --- |
 | Android | Android 8.0 或更高版本 | [安装包、源码及校验值](https://github.com/Solenyalyl/YaoShi/releases/tag/v2.1.3) |
+| 鸿蒙手机试用安卓版 | HarmonyOS 5 及以上，通过卓易通尝试安装 | [下载与锁屏测试说明](docs/zhuoyitong.md) · 未经真机验证 |
 | iPhone | iOS 16 或更高版本 | [Xcode 工程](ios/) · [构建记录](https://github.com/Solenyalyl/YaoShi/actions/workflows/ios.yml) |
 
 ### iPhone
