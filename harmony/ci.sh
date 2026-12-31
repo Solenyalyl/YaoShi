@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 cache="${HOME}/yaoshi-tools"
 zip="$cache/commandline-tools-linux-x64-5.1.0.840.zip"
 sha=1dcefa4741dc289277560b2802040e0c45b433898d8db453d711d5376e0478f1
-mkdir -p "$cache" build/dist
+mkdir -p "$cache"
 if [[ ! -f "$zip" ]]; then
   curl -fSL --retry 3 --retry-all-errors --connect-timeout 30 --max-time 780 \
     --no-progress-meter "https://repo.huaweicloud.com/harmonyos/ohpm/5.1.0/${zip##*/}" -o "$zip"
@@ -21,6 +21,7 @@ node -v
 ohpm -v
 ohpm install --all --registry https://ohpm.openharmony.cn/ohpm/
 hvigorw --mode module -p product=default -p module=entry@default -p buildMode=release assembleHap --no-daemon
+mkdir -p build/dist
 file=entry/build/default/outputs/default/entry-default-unsigned.hap
 unzip -tq "$file"
 unzip -p "$file" module.json | node -e '
