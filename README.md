@@ -2,24 +2,35 @@
   <img src="docs/images/icon.png" width="96" alt="药时的蓝色胶囊图标">
 </p>
 <h1 align="center">药时 · YaoShi</h1>
-<p align="center">Android 与 iPhone 离线服药提醒和手动药板</p>
+<p align="center">Android、鸿蒙和 iPhone 上的离线服药提醒与手动药板</p>
 <p align="center">
   <a href="https://github.com/Solenyalyl/YaoShi/releases/download/v2.1.3/YaoShi-v2.1.3.apk"><strong>下载 Android APK · v2.1.3</strong></a>
   &nbsp; · &nbsp;
   <a href="docs/zhuoyitong.md">鸿蒙手机 · 卓易通试装与锁屏测试</a>
+  &nbsp; · &nbsp;
+  <a href="harmony/README.md">鸿蒙原生版 · 签名与测试</a>
   &nbsp; · &nbsp;
   <a href="ios/README.md"><strong>iPhone 版 · Xcode 工程与测试指南</strong></a>
 </p>
 
 给每种药设置一个或多个提醒时间，按天或按星期重复。服药后可以记录时间，也可以在药板上划掉对应的药片。**只有手动划掉或恢复药片，药板上的划痕才会改变。** 关铃、推迟、确认已服或撤销记录都不会自动扣减药量。
 
-两个版本都无需注册，计划、药板与记录保存在各自设备上。预览使用虚构的药品和时间，初次安装没有预设用药计划。
+药时无需注册应用账号。三个版本的计划、药板与记录分别保存在各自设备上。预览使用虚构的药品和时间，初次安装没有预设用药计划。
 
 | 平台 | 系统要求 | 下载与测试 |
 | --- | --- | --- |
 | Android | Android 8.0 或更高版本 | [安装包、源码及校验值](https://github.com/Solenyalyl/YaoShi/releases/tag/v2.1.3) |
 | 鸿蒙手机试用安卓版 | HarmonyOS 5 及以上，通过卓易通尝试安装 | [下载与锁屏测试说明](docs/zhuoyitong.md) · 未经真机验证 |
+| 鸿蒙原生开发预览版 | HarmonyOS 5.0 及以上，真机需要签名 | [未签名 HAP](https://github.com/Solenyalyl/YaoShi/releases/tag/harmony-v1.0.0-preview.1) · [源码与签名步骤](harmony/) |
 | iPhone | iOS 16 或更高版本 | [Xcode 工程](ios/) · [构建记录](https://github.com/Solenyalyl/YaoShi/actions/workflows/ios.yml) |
+
+### 鸿蒙手机
+
+**通过卓易通试装**　使用上方 Android APK。[操作指南](docs/zhuoyitong.md)包含通知设置、10 秒试响和半小时锁屏测试。
+
+**鸿蒙原生版**　使用 ArkUI 和鸿蒙系统提醒，可手动添加备用日历日程。[开发预览版](harmony/)需在 DevEco Studio 签名后安装。卓易通无法安装 HAP。
+
+两种方式尚未在鸿蒙真机上验证锁屏响铃。请保留系统闹钟，确认能准时听到铃声后再决定如何使用。
 
 ### iPhone
 
@@ -46,7 +57,7 @@ iPhone 版使用原生 SwiftUI。iOS 26 及以上可使用系统闹钟，也可�
 
 </details>
 
-## 手动划药片
+## Android 手动划药片
 
 1. 打开「剩余药量」。已有提醒的药品点「设置颗数」，填写手上现有的颗数。也可点「添加药板」，单独记药量，不设闹钟。
 2. 点一下或横划任意一颗，药片会变灰并出现红色斜线。横划经过多颗时，只划掉手指起点的那颗。误划后再点同一颗即可恢复。
@@ -54,7 +65,7 @@ iPhone 版使用原生 SwiftUI。iOS 26 及以上可使用系统闹钟，也可�
 4. 点「调整药板 → 补充药片」可以追加新药片，保留原先的划痕。换新盒时可点「重新设置」，确认后才会清空划痕。移除药板会保留关联的闹钟和记录。删除整个提醒计划则会同时移除它的药板。
 5. 药片只是手动计数标记。划掉或恢复药片不会改动提醒和服药记录。要记录服药时间，仍请在对应的提醒里单独确认。
 
-## 第一次使用
+## Android 第一次使用
 
 1. 打开「药时」，先点「10 秒试响」。允许通知后锁屏等待。此操作不生成服药记录。
 2. 点「添加提醒」，填写药名，按需填写用量或备注。请依据自己的处方或药品说明填写。应用只负责提醒与记录。
