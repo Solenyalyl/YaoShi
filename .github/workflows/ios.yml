@@ -27,7 +27,7 @@ jobs:
           swiftc -parse-as-library YaoShi/Model.swift Tests/ModelChecks.swift -o "$RUNNER_TEMP/checks"
           "$RUNNER_TEMP/checks"
   ios:
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 22
     defaults:
       run:
@@ -45,6 +45,13 @@ jobs:
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version
           xcrun simctl list runtimes
-      - name: Check notification and alarm adapters
-        run: |
-          xcrun --sdk iphonesimulator swiftc -typecheck -target arm64-apple-ios16.0-simulator YaoShi/Model.swift YaoShi/Reminders.swift
+      - name: Build unsigned iPhone app and run iOS simulator tests
+        run: bash ci.sh
+      - name: Save unsigned build and simulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: YaoShi-iOS
+          path: ${{ runner.temp }}/YaoShiBuild/export/
+          if-no-files-found: warn
+          retention-days: 14

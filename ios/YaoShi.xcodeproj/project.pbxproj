@@ -1,0 +1,118 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		AAAAAAAAAAAAAAAAAAAAAA64 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YaoShiApp.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAC8 = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA64; };
+		AAAAAAAAAAAAAAAAAAAAAA65 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAC9 = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA65; };
+		AAAAAAAAAAAAAAAAAAAAAA66 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACA = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA66; };
+		AAAAAAAAAAAAAAAAAAAAAA67 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACB = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA67; };
+		AAAAAAAAAAAAAAAAAAAAAA68 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boards.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACC = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA68; };
+		AAAAAAAAAAAAAAAAAAAAAA69 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanEditor.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACD = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA69; };
+		AAAAAAAAAAAAAAAAAAAAAA6A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACE = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6A; };
+		AAAAAAAAAAAAAAAAAAAAAA6B = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAACF = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6B; };
+		AAAAAAAAAAAAAAAAAAAAAA6C = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bell.wav; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAD0 = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6C; };
+		AAAAAAAAAAAAAAAAAAAAAA6D = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAA6E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YaoShiUITests.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAD2 = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAA6E; };
+		AAAAAAAAAAAAAAAAAAAAAAA1 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; TargetAttributes = { AAAAAAAAAAAAAAAAAAAAAAAA = {CreatedOnToolsVersion = 26.0;}; AAAAAAAAAAAAAAAAAAAAAAAB = {CreatedOnToolsVersion = 26.0; TestTargetID = AAAAAAAAAAAAAAAAAAAAAAAA;}; }; }; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA46; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; hasScannedForEncodings = 0; knownRegions = ("zh-Hans", en, Base,); mainGroup = AAAAAAAAAAAAAAAAAAAAAAA2; productRefGroup = AAAAAAAAAAAAAAAAAAAAAAA5; projectDirPath = ""; projectRoot = ""; targets = (AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB,); };
+		AAAAAAAAAAAAAAAAAAAAAAA2 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA3, AAAAAAAAAAAAAAAAAAAAAAA4, AAAAAAAAAAAAAAAAAAAAAAA5,); sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAA3 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA64, AAAAAAAAAAAAAAAAAAAAAA65, AAAAAAAAAAAAAAAAAAAAAA66, AAAAAAAAAAAAAAAAAAAAAA67, AAAAAAAAAAAAAAAAAAAAAA68, AAAAAAAAAAAAAAAAAAAAAA69, AAAAAAAAAAAAAAAAAAAAAA6A, AAAAAAAAAAAAAAAAAAAAAA6B, AAAAAAAAAAAAAAAAAAAAAA6C, AAAAAAAAAAAAAAAAAAAAAA6D,); path = YaoShi; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAA4 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAA6E,); path = YaoShiUITests; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAA5 = {isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA6, AAAAAAAAAAAAAAAAAAAAAAA7,); name = Products; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAA6 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YaoShi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAAAAAAAAAAAAAAAAAAAAAA7 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YaoShiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAAAAAAAAAAAAAAAAAAAAAA8 = {isa = PBXContainerItemProxy; containerPortal = AAAAAAAAAAAAAAAAAAAAAAA1; proxyType = 1; remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAAAA; remoteInfo = YaoShi; };
+		AAAAAAAAAAAAAAAAAAAAAAA9 = {isa = PBXTargetDependency; target = AAAAAAAAAAAAAAAAAAAAAAAA; targetProxy = AAAAAAAAAAAAAAAAAAAAAAA8; };
+		AAAAAAAAAAAAAAAAAAAAAAAA = {isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA47; buildPhases = (AAAAAAAAAAAAAAAAAAAAAA14, AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16,); buildRules = (); dependencies = (); name = YaoShi; productName = YaoShi; productReference = AAAAAAAAAAAAAAAAAAAAAAA6; productType = "com.apple.product-type.application"; };
+		AAAAAAAAAAAAAAAAAAAAAA14 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAAC8, AAAAAAAAAAAAAAAAAAAAAAC9, AAAAAAAAAAAAAAAAAAAAAACA, AAAAAAAAAAAAAAAAAAAAAACB, AAAAAAAAAAAAAAAAAAAAAACC, AAAAAAAAAAAAAAAAAAAAAACD, AAAAAAAAAAAAAAAAAAAAAACE,); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAA15 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAA16 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAACF, AAAAAAAAAAAAAAAAAAAAAAD0,); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAAAB = {isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA48; buildPhases = (AAAAAAAAAAAAAAAAAAAAAA17, AAAAAAAAAAAAAAAAAAAAAA18, AAAAAAAAAAAAAAAAAAAAAA19,); buildRules = (); dependencies = (AAAAAAAAAAAAAAAAAAAAAAA9,); name = YaoShiUITests; productName = YaoShiUITests; productReference = AAAAAAAAAAAAAAAAAAAAAAA7; productType = "com.apple.product-type.bundle.ui-testing"; };
+		AAAAAAAAAAAAAAAAAAAAAA17 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAAD2,); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAA18 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAA19 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AAAAAAAAAAAAAAAAAAAAAA32 = {isa = XCBuildConfiguration; buildSettings = {
+			CLANG_ENABLE_MODULES = YES;
+			CLANG_ENABLE_OBJC_ARC = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 5.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			SWIFT_EMIT_LOC_STRINGS = NO;
+			TARGETED_DEVICE_FAMILY = 1;
+			CODE_SIGN_STYLE = Automatic;
+			MARKETING_VERSION = 1.0.0;
+			CURRENT_PROJECT_VERSION = 1;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+			ENABLE_TESTABILITY = YES;
+			ONLY_ACTIVE_ARCH = YES;
+			DEBUG_INFORMATION_FORMAT = dwarf;
+		}; name = Debug; };
+		AAAAAAAAAAAAAAAAAAAAAA33 = {isa = XCBuildConfiguration; buildSettings = {
+			CLANG_ENABLE_MODULES = YES;
+			CLANG_ENABLE_OBJC_ARC = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 5.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			SWIFT_EMIT_LOC_STRINGS = NO;
+			TARGETED_DEVICE_FAMILY = 1;
+			CODE_SIGN_STYLE = Automatic;
+			MARKETING_VERSION = 1.0.0;
+			CURRENT_PROJECT_VERSION = 1;
+			SWIFT_COMPILATION_MODE = wholemodule;
+			DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			VALIDATE_PRODUCT = YES;
+		}; name = Release; };
+		AAAAAAAAAAAAAAAAAAAAAA46 = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA32, AAAAAAAAAAAAAAAAAAAAAA33,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AAAAAAAAAAAAAAAAAAAAAA34 = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			PRODUCT_BUNDLE_IDENTIFIER = cn.solenya.yaoshi;
+			INFOPLIST_FILE = YaoShi/Info.plist;
+			GENERATE_INFOPLIST_FILE = NO;
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+			SUPPORTS_MACCATALYST = NO;
+			ENABLE_PREVIEWS = YES;
+		}; name = Debug; };
+		AAAAAAAAAAAAAAAAAAAAAA35 = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			PRODUCT_BUNDLE_IDENTIFIER = cn.solenya.yaoshi;
+			INFOPLIST_FILE = YaoShi/Info.plist;
+			GENERATE_INFOPLIST_FILE = NO;
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+			SUPPORTS_MACCATALYST = NO;
+			ENABLE_PREVIEWS = YES;
+		}; name = Release; };
+		AAAAAAAAAAAAAAAAAAAAAA47 = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA34, AAAAAAAAAAAAAAAAAAAAAA35,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AAAAAAAAAAAAAAAAAAAAAA36 = {isa = XCBuildConfiguration; buildSettings = {
+			GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			PRODUCT_BUNDLE_IDENTIFIER = cn.solenya.yaoshi.uitests;
+			TEST_TARGET_NAME = YaoShi;
+		}; name = Debug; };
+		AAAAAAAAAAAAAAAAAAAAAA37 = {isa = XCBuildConfiguration; buildSettings = {
+			GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			PRODUCT_BUNDLE_IDENTIFIER = cn.solenya.yaoshi.uitests;
+			TEST_TARGET_NAME = YaoShi;
+		}; name = Release; };
+		AAAAAAAAAAAAAAAAAAAAAA48 = {isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA36, AAAAAAAAAAAAAAAAAAAAAA37,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = AAAAAAAAAAAAAAAAAAAAAAA1;
+}

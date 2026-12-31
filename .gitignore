@@ -22,3 +22,11 @@ local.properties
 node_modules/
 captures/
 *.hprof
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.ipa
+*.xcarchive/
+*.mobileprovision
+*.xcresult/
+.DS_Store
