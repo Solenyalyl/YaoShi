@@ -14,8 +14,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check reminders, history and manual pill boards
+        working-directory: ios
+        run: |
+          swiftc -parse-as-library YaoShi/Model.swift Tests/ModelChecks.swift -o "$RUNNER_TEMP/checks"
+          "$RUNNER_TEMP/checks"
   ios:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 22
     defaults:
       run:
@@ -33,7 +45,6 @@ jobs:
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version
           xcrun simctl list runtimes
-      - name: Check reminders, history and manual pill boards
+      - name: Check notification and alarm adapters
         run: |
-          xcrun swiftc -parse-as-library YaoShi/Model.swift Tests/ModelChecks.swift -o "$RUNNER_TEMP/checks"
-          "$RUNNER_TEMP/checks"
+          xcrun --sdk iphonesimulator swiftc -typecheck -target arm64-apple-ios16.0-simulator YaoShi/Model.swift YaoShi/Reminders.swift
